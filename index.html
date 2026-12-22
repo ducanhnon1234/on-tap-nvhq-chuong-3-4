@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ôn tập NVHQ">
+  <title>Ôn tập Trắc nghiệm Nghiệp vụ Hải quan (Chương 3 &amp; 4)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231d4ed8'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='sans-serif' font-size='28' font-weight='800'>HQ</text></svg>">
+  <style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-border: #93c5fd;
+  --ok: #15803d;
+  --ok-bg: #f0fdf4;
+  --ok-border: #86efac;
+  --bad: #dc2626;
+  --bad-bg: #fef2f2;
+  --bad-border: #fca5a5;
+  --warn: #c2410c;
+  --warn-bg: #fff7ed;
+  --warn-border: #fdba74;
+  --purple: #6d28d9;
+  --purple-bg: #f5f3ff;
+  --purple-border: #c4b5fd;
+  --shadow: 0 2px 10px rgba(15, 23, 42, .06);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --surface-2: #1a263d;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #263550;
+  --primary: #3b82f6;
+  --primary-soft: rgba(59, 130, 246, .16);
+  --primary-border: #2563eb;
+  --ok: #4ade80;
+  --ok-bg: rgba(34, 197, 94, .14);
+  --ok-border: #16a34a;
+  --bad: #f87171;
+  --bad-bg: rgba(239, 68, 68, .15);
+  --bad-border: #dc2626;
+  --warn: #fb923c;
+  --warn-bg: rgba(249, 115, 22, .16);
+  --warn-border: #ea580c;
+  --purple: #c084fc;
+  --purple-bg: rgba(168, 85, 247, .16);
+  --purple-border: #9333ea;
+  --shadow: 0 4px 16px rgba(0, 0, 0, .35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; min-height: 100dvh; }
+button, input { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+.app { max-width: 720px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
+
+/* Header */
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: calc(10px + env(safe-area-inset-top)) 14px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; backdrop-filter: blur(8px); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-icon { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+.brand-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn { border: 1px solid var(--border); background: var(--surface-2); width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; cursor: pointer; font-size: 17px; flex-shrink: 0; }
+.icon-btn:active { transform: scale(.94); }
+
+/* Home */
+.main { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); flex: 1; }
+.hero { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%); color: #fff; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.hero h1 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; }
+.hero p { margin: 0; font-size: 13px; opacity: .9; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stat-box { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.stat-num { font-size: 20px; font-weight: 800; line-height: 1.15; }
+.stat-lbl { font-size: 11px; opacity: .88; margin-top: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.sec-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.chip .cnt { font-size: 11.5px; background: var(--border); padding: 1px 7px; border-radius: 999px; }
+.chip.active .cnt { background: var(--primary); color: #fff; }
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); margin-top: 10px; font-size: 14px; }
+.switch { position: relative; width: 46px; height: 26px; display: inline-block; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: var(--border); border-radius: 999px; transition: .2s; cursor: pointer; }
+.slider:before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.switch input:checked + .slider { background: var(--primary); }
+.switch input:checked + .slider:before { transform: translateX(20px); }
+
+.mode-grid { display: grid; gap: 10px; }
+.btn { border: none; border-radius: 13px; padding: 14px 16px; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; transition: transform .08s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-outline { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text); }
+.btn-warn { background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn); }
+.btn-sm { padding: 9px 13px; font-size: 13.5px; border-radius: 10px; width: auto; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Quiz view */
+.q-progress { height: 4px; background: var(--border); width: 100%; }
+.q-progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width .25s ease; }
+.q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.badge { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+.badge-ch { background: var(--primary-soft); color: var(--primary); }
+.badge-sai { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-border); }
+.badge-multi { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+.badge-slide { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.q-text { font-size: 16.5px; font-weight: 700; line-height: 1.48; margin: 0 0 14px; }
+
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { width: 100%; text-align: left; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 14px; display: flex; align-items: flex-start; gap: 11px; cursor: pointer; transition: border-color .15s, background .15s; min-height: 52px; }
+.opt:active { transform: scale(.99); }
+.opt-key { width: 28px; height: 28px; border-radius: 9px; background: var(--surface); border: 1.5px solid var(--border); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.opt-txt { font-size: 15px; line-height: 1.42; flex: 1; }
+.opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+.opt.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt.correct { border-color: var(--ok-border); background: var(--ok-bg); }
+.opt.correct .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt.wrong { border-color: var(--bad-border); background: var(--bad-bg); }
+.opt.wrong .opt-key { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+.explain-box { margin-top: 14px; padding: 13px 14px; border-radius: 13px; background: var(--surface-2); border-left: 4px solid var(--primary); font-size: 14px; line-height: 1.55; white-space: pre-line; }
+.explain-box.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+.explain-box.bad { border-left-color: var(--bad); background: var(--bad-bg); }
+.explain-head { font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+
+.bottom-nav { position: sticky; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.hint-swipe { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+/* Drawer modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.modal-sheet { background: var(--surface); width: 100%; max-width: 720px; max-height: 78dvh; border-radius: 20px 20px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.q-dot { height: 42px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); font-weight: 700; font-size: 13.5px; cursor: pointer; position: relative; }
+.q-dot.cur { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.q-dot.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.q-dot.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.q-dot.ans { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+/* Study / Quick Review */
+.search-input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 12px; font-size: 14.5px; outline: none; }
+.search-input:focus { border-color: var(--primary); }
+.review-item { margin-bottom: 12px; }
+.review-ans { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); font-weight: 700; font-size: 14px; }
+.review-exp { margin-top: 8px; font-size: 13.5px; color: var(--muted); white-space: pre-line; }
+
+/* Result summary */
+.score-circle { width: 126px; height: 126px; border-radius: 50%; margin: 6px auto 14px; display: grid; place-items: center; background: var(--primary-soft); border: 6px solid var(--primary); }
+.score-big { font-size: 32px; font-weight: 900; line-height: 1; color: var(--primary); }
+.score-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+.timer-pill { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 13.5px; padding: 5px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <button id="btnBack" class="icon-btn hidden" title="Về trang chủ" aria-label="Về trang chủ">←</button>
+      <div id="brandLogo" class="brand-icon">HQ</div>
+      <div style="min-width:0">
+        <div id="topTitle" class="brand-title">Ôn tập Nghiệp vụ Hải quan</div>
+        <div id="topSub" class="brand-sub">Chương 3 &amp; Chương 4 · 55 câu chuẩn</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span id="timerPill" class="timer-pill hidden">30:00</span>
+      <button id="btnSubmitExam" class="btn btn-primary btn-sm hidden">Nộp bài</button>
+      <button id="btnTheme" class="icon-btn" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện">🌙</button>
+    </div>
+  </header>
+
+  <div id="progressWrap" class="q-progress hidden">
+    <div id="progressBar" class="q-progress-bar"></div>
+  </div>
+
+  <!-- VIEW: HOME -->
+  <main id="viewHome" class="main">
+    <section class="hero">
+      <h1>Trắc nghiệm Nghiệp vụ Hải quan</h1>
+      <p>Bộ ôn tập Chương 3 (Thủ tục HQĐT), Bài tập Xuất xứ &amp; Trị giá HQ và Chương 4 (Kiểm tra &amp; Giám sát HQ) — GV Phạm Thị Phương Mai.</p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div id="stTotal" class="stat-num">55</div>
+          <div class="stat-lbl">Tổng số câu</div>
+        </div>
+        <div class="stat-box">
+          <div id="stMastered" class="stat-num">0</div>
+          <div class="stat-lbl">Đã làm đúng</div>
+        </div>
+        <div class="stat-box">
+          <div id="stWrong" class="stat-num">0</div>
+          <div class="stat-lbl">Câu cần ôn lại</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">1. Chọn phạm vi ôn tập</h2>
+      <div id="scopeChips" class="chips"></div>
+      <div class="toggle-row">
+        <span>Trộn thứ tự câu hỏi ngẫu nhiên</span>
+        <label class="switch">
+          <input id="chkShuffleQ" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row" style="margin-top:0">
+        <span>Trộn đáp án (giữ nguyên câu có A&amp;B / Tất cả)</span>
+        <label class="switch">
+          <input id="chkShuffleOpt" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">2. Chọn chế độ học trên điện thoại</h2>
+      <div class="mode-grid">
+        <button id="btnStartPractice" class="btn btn-primary">📖 Ôn tập ngay (Xem giải thích tức thì)</button>
+        <div class="row-2">
+          <button id="btnStartExam" class="btn btn-warn">⏱️ Thi thử tính giờ</button>
+          <button id="btnStartReview" class="btn btn-outline">⚡ Tra cứu ôn nhanh</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="font-size:13px;color:var(--muted)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span>💡 Mẹo: Vuốt <b>trái / phải</b> trên điện thoại để qua câu nhanh. Có thể chọn <b>Thêm vào màn hình chính</b> để dùng như app!</span>
+        <button id="btnResetProgress" class="btn btn-outline btn-sm" style="font-size:12px">Xóa tiến độ</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW: QUIZ -->
+  <main id="viewQuiz" class="main hidden" style="padding-bottom:16px">
+    <section id="quizCard" class="card">
+      <div class="q-meta">
+        <span id="qBadgeCh" class="badge badge-ch"></span>
+        <span id="qBadgeNum" class="badge" style="background:var(--surface-2);border:1px solid var(--border)"></span>
+        <span id="qBadgeSai" class="badge badge-sai hidden">⚠️ CHỌN CÂU SAI</span>
+        <span id="qBadgeMulti" class="badge badge-multi hidden">☑️ CHỌN NHIỀU ĐÁP ÁN</span>
+        <span id="qBadgeSlide" class="badge badge-slide hidden">✓ Đáp án gốc slide</span>
+        <button id="btnBookmark" class="icon-btn" style="margin-left:auto;width:32px;height:32px;font-size:15px" title="Đánh dấu câu hỏi">☆</button>
+      </div>
+      <h2 id="qText" class="q-text"></h2>
+      <div id="qOpts" class="opts"></div>
+      <div id="multiConfirmWrap" class="hidden" style="margin-top:12px">
+        <button id="btnConfirmMulti" class="btn btn-primary">✓ Xác nhận đáp án đã chọn</button>
+      </div>
+      <div id="qExplain" class="explain-box hidden"></div>
+    </section>
+    <div class="hint-swipe">← Vuốt ngang màn hình để chuyển câu →</div>
+  </main>
+
+  <!-- BOTTOM BAR FOR QUIZ -->
+  <nav id="quizBottom" class="bottom-nav hidden">
+    <button id="btnPrev" class="btn btn-outline btn-sm" style="width:100%">← Câu trước</button>
+    <button id="btnDrawer" class="btn btn-outline btn-sm">☰ <span id="navCounter">1/55</span></button>
+    <button id="btnNext" class="btn btn-primary btn-sm" style="width:100%">Câu tiếp →</button>
+  </nav>
+
+  <!-- VIEW: RESULT -->
+  <main id="viewResult" class="main hidden">
+    <section class="card" style="text-align:center">
+      <div class="score-circle">
+        <div>
+          <div id="resScore10" class="score-big">0.0</div>
+          <div class="score-sub">THANG 10</div>
+        </div>
+      </div>
+      <h2 id="resTitle" style="margin:0 0 6px;font-size:19px">Hoàn thành bài làm!</h2>
+      <p id="resSub" style="margin:0 0 14px;color:var(--muted);font-size:14px"></p>
+      <div class="row-2">
+        <button id="btnReviewWrong" class="btn btn-warn">🔁 Ôn lại câu sai</button>
+        <button id="btnResultHome" class="btn btn-primary">🏠 Về trang chủ</button>
+      </div>
+    </section>
+    <section id="resList"></section>
+  </main>
+
+  <!-- VIEW: QUICK REVIEW -->
+  <main id="viewQuick" class="main hidden">
+    <input id="quickSearch" class="search-input" type="search" placeholder="🔍 Tìm nhanh theo từ khóa (VD: IDA, 15 ngày, niêm phong, RVC, 5 năm...)">
+    <div id="quickChips" class="chips" style="margin-bottom:12px"></div>
+    <div id="quickList"></div>
+  </main>
+</div>
+
+<!-- DRAWER MODAL -->
+<div id="drawerModal" class="modal-bg hidden">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <strong style="font-size:16px">Danh sách câu hỏi</strong>
+      <button id="btnCloseDrawer" class="icon-btn">✕</button>
+    </div>
+    <div id="drawerGrid" class="q-grid"></div>
+  </div>
+</div>
+
+  <script>
+const QUESTIONS = [
+  {
+    "id": "C3-01",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 1",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "Hàng hoá nào sau đây thuộc đối tượng kiểm tra chuyên ngành?",
+    "options": [
+      "Hàng hoá NK phải kiểm tra nhà nước về chất lượng",
+      "Hàng hoá NK phải kiểm dịch động vật",
+      "Hàng hoá XK phải kiểm tra thực tế hàng hoá",
+      "A và B",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (A và B). Kiểm tra chuyên ngành bao gồm kiểm tra chất lượng, y tế, văn hóa, kiểm dịch động vật, kiểm dịch thực vật, an toàn thực phẩm do các Bộ/ngành chuyên ngành quản lý. Riêng kiểm tra thực tế hàng hóa là nghiệp vụ của cơ quan hải quan, không phải kiểm tra chuyên ngành. (Khớp hiệu ứng đáp án trên slide cô Mai)."
+  },
+  {
+    "id": "C3-02",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 2",
+    "promptType": "ĐÚNG · CHỌN NHIỀU ĐÁP ÁN",
+    "multi": true,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Hàng hoá nào sau đây không thuộc đối tượng kiểm tra chuyên ngành? (Chọn nhiều đáp án)",
+    "options": [
+      "Hàng hoá NK phải kiểm tra nhà nước về chất lượng",
+      "Hàng hoá NK phải kiểm dịch thực vật",
+      "Hàng hoá XK phải kiểm tra thực tế hàng hoá",
+      "Hàng hoá nhập khẩu phải có giấy phép NK của các bộ ngành"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explain": "Đáp án đúng là C và D. Kiểm tra nhà nước về chất lượng và kiểm dịch thực vật thuộc kiểm tra chuyên ngành. Trong khi đó, kiểm tra thực tế hàng hóa là nghiệp vụ của cơ quan hải quan, còn hàng phải có giấy phép NK thuộc diện quản lý bằng giấy phép/điều kiện kinh doanh chứ không phải kiểm tra chuyên ngành."
+  },
+  {
+    "id": "C3-03",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 3",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "Người khai hải quan bao gồm:",
+    "options": [
+      "Chủ hàng hoá XK, NK",
+      "Người thực hiện dịch vụ quá cảnh",
+      "Đại lý làm thủ tục hải quan",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (Tất cả đều đúng). Theo Điều 5 Nghị định 08/2015/NĐ-CP, người khai hải quan bao gồm chủ hàng hóa XK/NK, chủ/người điều khiển PTVT, người được chủ hàng ủy quyền, người thực hiện dịch vụ quá cảnh, đại lý làm thủ tục hải quan và doanh nghiệp bưu chính/chuyển phát nhanh quốc tế. (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-04",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 4",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Người khai hải quan không bao gồm:",
+    "options": [
+      "Chủ hàng hoá XNK",
+      "Đại lý làm thủ tục HQ",
+      "Đại lý hãng tàu",
+      "Chủ phương tiện vận tải xuất cảnh, nhập cảnh"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (Đại lý hãng tàu). Theo Điều 5 Nghị định 08/2015/NĐ-CP, chủ hàng XNK, đại lý làm thủ tục hải quan và chủ phương tiện vận tải xuất cảnh/nhập cảnh đều là người khai hải quan. Đại lý hãng tàu không đương nhiên là người khai hải quan trừ khi được chủ phương tiện vận tải ủy quyền cụ thể."
+  },
+  {
+    "id": "C3-05",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 5",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "Thời hạn khai HQ:",
+    "options": [
+      "Sau khi hàng hoá đã tập kết tại địa điểm người khai HQ thông báo và chậm nhất 8 h trước khi phương tiện VT xuất cảnh (Hàng XK).",
+      "Trước khi hàng hoá đến cửa khẩu (Hàng NK)",
+      "Trong thời hạn 30 ngày kể từ ngày hàng xếp lên phương tiện vận tải tại cảng xếp hàng (Hàng NK)",
+      "B và C"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng là B. Theo Điều 25 Luật Hải quan 2014: Hàng XK nộp chậm nhất 04 giờ (không phải 8 giờ) trước khi PTVT xuất cảnh (chuyển phát nhanh là 02 giờ). Hàng NK nộp trước ngày hàng hóa đến cửa khẩu hoặc trong thời hạn 30 ngày kể từ ngày hàng hóa đến cửa khẩu (không phải ngày xếp lên tàu ở cảng xếp). (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-06",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 6",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "Hồ sơ hải quan đối với hàng XK không bao gồm:",
+    "options": [
+      "Hợp đồng mua bán",
+      "Hoá đơn thương mại",
+      "Tờ khai HQXK",
+      "A và B"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (A và B). Theo Thông tư 38/2015/TT-BTC (khoản 1 Điều 16 — phạm vi giáo trình slide), hồ sơ hải quan đối với hàng hóa xuất khẩu bắt buộc có Tờ khai hàng hóa XK, giấy phép XK/thông báo miễn hoặc kết quả KTCN (nếu có); không yêu cầu nộp Hợp đồng mua bán và Hóa đơn thương mại. (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-07",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 7",
+    "promptType": "SAI",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "[CHỌN CÂU SAI] Hồ sơ hải quan đối với hàng nhập khẩu gồm:",
+    "options": [
+      "Tờ khai hải quan nhập khẩu",
+      "Giấy phép NK (Hàng có giấy phép)",
+      "Hợp đồng mua bán hàng hoá",
+      "Hoá đơn thương mại (đối với hàng không phải thanh toán)",
+      "C và D"
+    ],
+    "answer": [
+      4
+    ],
+    "explain": "Đáp án đúng (câu SAI cần chọn) là E (C và D). Theo Điều 16 Thông tư 38/2015/TT-BTC, hồ sơ hàng NK đã bỏ Hợp đồng mua bán hàng hóa; đồng thời Hóa đơn thương mại chỉ nộp trong trường hợp người mua phải thanh toán cho người bán (hàng không phải thanh toán thì không cần). (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-08",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 8",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "Mệnh đề nào sau đây là đúng?",
+    "options": [
+      "Chữ ký số được sử dụng trên phạm vi toàn quốc",
+      "Người khai HQĐT phải đăng ký chữ ký số với tổ chức chứng thực chữ ký số",
+      "Chữ ký số sử dụng trong TTHQĐT phải tương thích với hệ thống khai hải quan điện tử",
+      "B và C"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án chuẩn theo hiệu ứng slide là A (Chữ ký số được sử dụng trên phạm vi toàn quốc). Lưu ý: người khai HQĐT phải đăng ký chữ ký số với cơ quan hải quan (không chỉ dừng ở tổ chức chứng thực). Theo giáo trình slide cô Mai, đáp án được chọn là A."
+  },
+  {
+    "id": "C3-09",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 9",
+    "promptType": "SAI",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "[CHỌN CÂU SAI] Địa điểm đăng ký tờ khai HQ đối với hàng XK:",
+    "options": [
+      "Chi cục Hải quan nơi doanh nghiệp có trụ sở",
+      "Chi cục Hải quan nơi tập kết hàng hóa xuất khẩu",
+      "Chi cục Hải quan cửa khẩu xuất hàng",
+      "Chi cục Hải quan ngoài cửa khẩu nơi doanh nghiệp có trụ sở"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng (câu SAI cần chọn) là D. Theo Điều 19 Thông tư 38/2015/TT-BTC, hàng hóa xuất khẩu được đăng ký tờ khai tại Chi cục Hải quan nơi doanh nghiệp có trụ sở hoặc có cơ sở sản xuất, Chi cục Hải quan nơi tập kết hàng hóa xuất khẩu hoặc Chi cục Hải quan cửa khẩu xuất hàng (không giới hạn là 'ngoài cửa khẩu'). (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-10",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 10",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "Tờ khai HQ có giá trị:",
+    "options": [
+      "Trong vòng 15 ngày kể từ ngày XK, NK",
+      "Trong vòng 15 ngày kể từ ngày hàng về đến cửa khẩu nhập",
+      "Trong vòng 15 ngày kể từ ngày đăng ký tờ khai XK, NK",
+      "Trong vòng 30 ngày kể từ ngày đăng ký tờ khai XK, NK"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C. Theo Khoản 2 Điều 25 Luật Hải quan 2014, tờ khai hải quan có giá trị làm thủ tục hải quan trong thời hạn 15 ngày kể từ ngày đăng ký. (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-11",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 11",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "Hàng hoá được thông quan khi:",
+    "options": [
+      "Đã hoàn thành thủ tục hải quan",
+      "Đã nộp thuế nhập khẩu",
+      "Được ngân hàng bảo lãnh số thuế phải nộp",
+      "Được ngân hàng bảo lãnh số tiền nộp phạt phải nộp"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A. Theo Khoản 1 Điều 37 Luật Hải quan 2014, hàng hóa được thông quan sau khi đã hoàn thành thủ tục hải quan (bao gồm nghĩa vụ thuế hoặc bảo lãnh thuế kèm hoàn thành hồ sơ/kiểm tra). Chỉ nộp thuế hoặc bảo lãnh mà chưa xong thủ tục hải quan thì chưa được thông quan. (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-12",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 12",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Rủi ro là nguy cơ không tuân thủ ….. trong việc thực hiện xuất khẩu, nhập khẩu, quá cảnh hàng hóa; xuất cảnh, nhập cảnh, quá cảnh phương tiện vận tải.",
+    "options": [
+      "Pháp luật về thuế",
+      "Pháp luật",
+      "Pháp luật về hải quan",
+      "Không có câu đúng"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (Pháp luật về hải quan). Theo nguyên văn Khoản 18 Điều 4 Luật Hải quan 2014: 'Rủi ro là nguy cơ không tuân thủ pháp luật về hải quan trong việc thực hiện xuất khẩu, nhập khẩu, quá cảnh hàng hóa; xuất cảnh, nhập cảnh, quá cảnh phương tiện vận tải'."
+  },
+  {
+    "id": "C3-13",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 13",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Nội dung chủ yếu của quản lý rủi ro không bao gồm:",
+    "options": [
+      "Thu thập, xử lý thông tin hải quan.",
+      "Xây dựng tiêu chí và tổ chức đánh giá việc tuân thủ pháp luật của người khai hải quan",
+      "Xác định các nguy cơ không tuân thủ pháp luật của người khai hải quan.",
+      "Phân loại mức độ rủi ro",
+      "Tổ chức thực hiện các biện pháp quản lý hải quan phù hợp."
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C. Theo Khoản 2 Điều 17 Luật Hải quan 2014, quản lý rủi ro trong hoạt động nghiệp vụ hải quan gồm 4 nội dung chính: (1) Thu thập, xử lý thông tin HQ; (2) Xây dựng tiêu chí và tổ chức đánh giá việc tuân thủ pháp luật của người khai HQ; (3) Phân loại mức độ rủi ro; (4) Tổ chức thực hiện các biện pháp quản lý HQ phù hợp."
+  },
+  {
+    "id": "C3-14",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 14",
+    "promptType": "SAI",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "[CHỌN CÂU SAI] Căn cứ phân loại rủi ro gồm:",
+    "options": [
+      "Chính sách thuế đối với hàng hoá XK, NK",
+      "Quy mô của doanh nghiệp có hàng hoá XK, NK",
+      "Xuất xứ của hàng hoá XK, NK",
+      "Tuyến đường vận chuyển hàng hoá XK, NK"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng (câu SAI cần chọn) là B (Quy mô của doanh nghiệp). Theo Nghị định 08/2015/NĐ-CP, việc phân loại mức độ rủi ro căn cứ vào mức độ tuân thủ pháp luật của người khai HQ, chính sách quản lý/thuế, tính chất, xuất xứ, tuyến đường vận chuyển, phương thức vận tải... chứ không căn cứ vào quy mô lớn hay nhỏ của doanh nghiệp. (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-15",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 15",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "Dùng nghiệp vụ IDA để:",
+    "options": [
+      "Khai trước thông tin tờ khai XK",
+      "Khai trước thông tin tờ khai NK",
+      "Khai bổ sung thông tin tờ khai NK",
+      "Khai trước thông tin tờ khai sửa"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng là B (Khai trước thông tin tờ khai nhập khẩu). Mẹo nhớ mã nghiệp vụ VNACCS: I = Import (Nhập khẩu), E = Export (Xuất khẩu); A = Khai trước thông tin (IDA / EDA), C = Khai chính thức (IDC / EDC), B = Gọi lại thông tin (IDB / EDB). (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-16",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 16",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "Nghiệp vụ EDC dùng để:",
+    "options": [
+      "Khai chính thức tờ khai hải quan nhập khẩu",
+      "Khai chính thức tờ khai hải quan XK",
+      "Gọi lại thông tin tờ khai XK",
+      "Gọi lại thông tin tờ khai NK"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng là B (Khai chính thức tờ khai hải quan xuất khẩu). Trong hệ thống VNACCS: EDA là khai trước thông tin tờ khai XK, EDB là gọi lại thông tin tờ khai XK, còn EDC (Export Declaration C) là khai chính thức đăng ký tờ khai XK. (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-17",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 17",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": false,
+    "q": "VNACCS là:",
+    "options": [
+      "Hệ thống cơ sở dữ liệu thông tin nghiệp vụ của Việt Nam",
+      "Hệ thống xử lý dữ liệu điện tử tự động của Việt Nam",
+      "Hệ thống thông quan hàng hoá tự động của Việt Nam",
+      "Hệ thống khai hải quan tự động của Việt Nam"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C. VNACCS (Vietnam Automated Cargo And Port Consolidated System) là Hệ thống thông quan hàng hóa tự động của Việt Nam (đi kèm VCIS là Hệ thống cơ sở dữ liệu thông tin nghiệp vụ). (Khớp đáp án slide)."
+  },
+  {
+    "id": "C3-18",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 18",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "Nhập dữ liệu cho tờ khai HQ NK phải thực hiện nhập trên:",
+    "options": [
+      "TAB thông tin chung 1",
+      "TAB thông tin chung",
+      "TAB thông tin chung 2",
+      "TAB danh sách hàng",
+      "A, C, D",
+      "B, C, D",
+      "B, A, D"
+    ],
+    "answer": [
+      5
+    ],
+    "explain": "Đáp án chuẩn trên slide cô Mai là F (B, C, D): TAB thông tin chung, TAB thông tin chung 2 và TAB danh sách hàng. (Lưu ý phân biệt: tờ khai XK trên phần mềm ECUS5/VNACCS chỉ nhập TAB Thông tin chung + Danh sách hàng; còn tờ khai NK có thêm TAB Thông tin chung 2 chứa hóa đơn, trị giá, bảo hiểm, cước vận chuyển...)."
+  },
+  {
+    "id": "C3-19",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 19",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Khai các tiêu chí về mã HS, thuế suất, số lượng hàng, đơn giá… sẽ khai trên tab nào dưới đây?",
+    "options": [
+      "TAB thông tin chung 1",
+      "TAB thông tin chung",
+      "TAB thông tin chung 2",
+      "TAB danh sách hàng"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (TAB danh sách hàng). Mọi tiêu chí chi tiết của từng dòng hàng như tên hàng, mã HS, xuất xứ, số lượng, đơn vị tính, đơn giá, trị giá hóa đơn, thuế suất đều được nhập tại TAB Danh sách hàng."
+  },
+  {
+    "id": "C3-20",
+    "chapter": "ch3",
+    "chapterLabel": "Chương 3 · Thủ tục HQĐT",
+    "num": "Câu 20",
+    "promptType": "SAI",
+    "multi": false,
+    "fromSlideAnim": true,
+    "keepOrder": true,
+    "q": "[CHỌN CÂU SAI] Ưu điểm của hệ thống thông quan tự động của Việt Nam hiện nay:",
+    "options": [
+      "Thời gian thông quan nhanh",
+      "Tập trung cả ba khâu trước, trong và sau thông quan",
+      "Không cần khai riêng tờ khai trị giá",
+      "Tất cả đều sai"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng (câu SAI cần chọn) là D (Tất cả đều sai). Vì cả 3 mệnh đề A, B, C đều là ưu điểm đúng của hệ thống VNACCS/VCIS hiện nay (thời gian thông quan nhanh chỉ vài giây với luồng xanh, tích hợp xử lý trước-trong-sau thông quan, tích hợp khai trị giá ngay trên tờ khai). Do đó phát biểu sai là 'Tất cả đều sai'. (Khớp đáp án slide)."
+  },
+  {
+    "id": "BT-01",
+    "chapter": "bt",
+    "chapterLabel": "Bài tập · Xuất xứ & Trị giá HQ",
+    "num": "Bài tập 1",
+    "promptType": "BÀI TẬP",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Công ty Z (Brunei) XK lô hàng áo khoác trẻ em sang Singapore. Cty nhập vải từ Trung Quốc (10 EUR), vải lót từ Hồng Kông (4,5 EUR), khóa từ Thái Lan (1,5 EUR), nguyên liệu khác có xuất xứ Brunei (3 EUR). Biết chi phí nhân công 2 EUR, quản lý phí 1,5 EUR, chi phí khác 2 EUR, lợi nhuận 4 EUR. Lô hàng có đáp ứng tiêu chuẩn xuất xứ theo ATIGA không?",
+    "options": [
+      "Không đáp ứng",
+      "Có đáp ứng theo tiêu chí CTC",
+      "Có đáp ứng theo tiêu chí RVC",
+      "Không đủ điều kiện để kết luận"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (Có đáp ứng theo tiêu chí RVC).\n• Brunei, Singapore và Thái Lan đều là thành viên ASEAN (hưởng cộng gộp xuất xứ ATIGA).\n• Nguyên liệu KHÔNG có xuất xứ ASEAN: Vải TQ (10) + Vải lót HK (4,5) = 14,5 EUR.\n• Nguyên liệu CÓ xuất xứ ASEAN: Khóa Thái Lan (1,5) + NL Brunei (3) = 4,5 EUR.\n• Giá FOB = 10 + 4,5 + 1,5 + 3 + 2 (nhân công) + 1,5 (quản lý) + 2 (CP khác) + 4 (lợi nhuận) = 28,5 EUR.\n• RVC = (28,5 − 14,5) / 28,5 × 100% = 14 / 28,5 = 49,12% ≥ 40% → Đạt tiêu chí RVC của ATIGA!"
+  },
+  {
+    "id": "BT-02",
+    "chapter": "bt",
+    "chapterLabel": "Bài tập · Xuất xứ & Trị giá HQ",
+    "num": "Bài tập 2",
+    "promptType": "BÀI TẬP",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Lô hàng ổ cắm điện do VN sản xuất xuất sang Thụy Sĩ, đáp ứng điều kiện có sự thay đổi HS 2 số giữa các nguyên liệu sử dụng để SX ổ cắm với thành phẩm. Lô hàng này có đáp ứng tiêu chuẩn xuất xứ theo GSP hay không? Nếu có theo tiêu chuẩn nào?",
+    "options": [
+      "Có, tiêu chuẩn gia công",
+      "Có, quy tắc cộng gộp khu vực",
+      "Không đáp ứng"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A (Có, tiêu chuẩn gia công). Trong Hệ thống ưu đãi thuế quan phổ cập (GSP) của Thụy Sĩ/EU, hàng hóa có sử dụng nguyên liệu nhập khẩu phải trải qua công đoạn gia công, chế biến đầy đủ (thể hiện qua quy tắc chuyển đổi mã số HS như chuyển đổi chương 2 số CC / chuyển đổi nhóm 4 số CTH). Đề không dùng nguyên liệu nước thành viên khác nên không phải cộng gộp khu vực."
+  },
+  {
+    "id": "BT-03",
+    "chapter": "bt",
+    "chapterLabel": "Bài tập · Xuất xứ & Trị giá HQ",
+    "num": "Bài tập 3",
+    "promptType": "BÀI TẬP",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Hai lô hàng giống nhau về mọi phương diện, được sản xuất ở Nhật Bản do công ty DHK, được công ty B và công ty K nhập về Việt Nam. Do mua nhiều nên công ty B được chiết khấu 10%. Công ty K mua với số lượng ít hơn nên chỉ được chiết khấu 5%. Hỏi hai lô hàng trên có giống hệt hay không?",
+    "options": [
+      "Có",
+      "Không",
+      "Chưa đủ điều kiện kết luận"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A (Có). Theo Điều 2 Thông tư 39/2015/TT-BTC, hàng hóa nhập khẩu giống hệt là hàng hóa giống nhau về mọi phương diện (đặc điểm vật chất, chất lượng, danh tiếng, xuất xứ từ cùng 1 nước và cùng 1 nhà sản xuất). Sự khác biệt về số lượng mua và mức chiết khấu (10% vs 5%) chỉ thuộc về điều kiện thương mại/giá cả, KHÔNG làm thay đổi tính chất 'giống hệt' của hàng hóa."
+  },
+  {
+    "id": "BT-04",
+    "chapter": "bt",
+    "chapterLabel": "Bài tập · Xuất xứ & Trị giá HQ",
+    "num": "Bài tập 4",
+    "promptType": "BÀI TẬP",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Lô hàng Q được nhập khẩu về Việt Nam từ Nhật Bản. Giá hoá đơn là 300 USD/sp, CFR Hải Phòng, Incoterms 2010. Trong đó giá hàng là 270 USD/sp, chi phí vận tải là 30 USD/sp. Chi phí bảo hiểm cho hàng hoá là 20 USD/sp. Hoa hồng bán hàng chưa thể hiện trên hoá đơn là 10 USD/sp. Trị giá tính thuế lô hàng Q là:",
+    "options": [
+      "330",
+      "310",
+      "320",
+      "300"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A (330 USD/sp).\n• Giá hóa đơn CFR Hải Phòng = 300 USD/sp (đã bao gồm giá hàng 270 + cước vận tải đến cảng nhập 30).\n• Khoản điều chỉnh cộng (Điều 13 Thông tư 39/2015/TT-BTC):\n  + Chi phí bảo hiểm (I): +20 USD/sp.\n  + Hoa hồng bán hàng chưa tính trong giá hóa đơn: +10 USD/sp (chỉ hoa hồng mua hàng mới không cộng).\n• Trị giá tính thuế = 300 + 20 + 10 = 330 USD/sp."
+  },
+  {
+    "id": "BT-05",
+    "chapter": "bt",
+    "chapterLabel": "Bài tập · Xuất xứ & Trị giá HQ",
+    "num": "Bài tập 5",
+    "promptType": "BÀI TẬP",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Lô hàng C (1000 SP, giá 15 USD/sp) đang cần xác định trị giá tính thuế, không đủ điều kiện áp dụng phương pháp 1. Lô hàng giống hệt với C là lô hàng B có cùng cấp độ thương mại với lô hàng C, gồm 50 sản phẩm, được hưởng chiết khấu thương mại, đơn giá 10 USD/sp. Mức chiết khấu như sau: 1-100: 100% giá niêm yết (10 USD/sp); 101-500: giảm giá 5%, > 500: giảm giá 10%. Lô hàng giống hệt với C là D có cùng cấp độ thương mại, gồm 500 sp, được hải quan xác định trị giá tính thuế theo phương pháp 1 là 18 USD. Lô hàng B và D được xuất khẩu đến Việt Nam cùng ngày với lô hàng C. Trị giá tính thuế của lô hàng C là:",
+    "options": [
+      "9",
+      "10",
+      "18",
+      "Không có đáp án đúng",
+      "Không xác định được TGTT theo phương pháp 2"
+    ],
+    "answer": [
+      4
+    ],
+    "explain": "Đáp án đúng là E (Không xác định được TGTT theo phương pháp 2).\n• Điều kiện bắt buộc của Phương pháp 2 (Điều 8 TT 39/2015/TT-BTC): Lô hàng giống hệt dùng để so sánh PHẢI đã được cơ quan hải quan chấp nhận xác định trị giá theo Phương pháp 1, và nếu khác số lượng thì phải có chứng từ khách quan để điều chỉnh.\n• Xét Lô B: Có bảng chiết khấu điều chỉnh theo số lượng (nếu dùng sẽ ra 10 × 90% = 9 USD), NHƯNG đề bài KHÔNG cho biết Lô B đã được HQ xác định TGTT theo Phương pháp 1 → Không đủ điều kiện dùng Lô B.\n• Xét Lô D: Đã được HQ xác định theo PP1 (18 USD), NHƯNG số lượng khác C (500 sp vs 1000 sp) và không có chứng từ/bảng chiết khấu của Lô D để điều chỉnh → Không dùng được Lô D.\n→ Kết luận: Không xác định được TGTT theo PP2! (Lưu ý: Nếu đề thi thực tế có thêm dòng 'Lô B đã được HQ xác định theo PP1' thì mới chọn A = 9 USD)."
+  },
+  {
+    "id": "C4-01",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 1",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Đối tượng chịu sự kiểm tra, giám sát hải quan không bao gồm:",
+    "options": [
+      "Phương tiện vận tải quá cảnh",
+      "Hồ sơ hải quan",
+      "Tổ chức cá nhân liên quan đến việc làm thủ tục hải quan.",
+      "Hàng hoá sau khi đã hoàn thành thủ tục hải quan"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng theo mạch bộ slide cô Mai (đối chiếu Câu 30) là D (Hàng hoá sau khi đã hoàn thành thủ tục hải quan — đã kết thúc giai đoạn làm thủ tục/kiểm tra thông thường). Lưu ý thêm khi ôn Luật HQ 2014 (Điều 38): đối tượng kiểm tra, giám sát HQ trực tiếp là hàng hóa XK/NK/QC, PTVT XC/NC/QC, vật dụng trên PTVT và hồ sơ HQ; hàng XK dù xong TTHQ nhưng chưa ra khỏi địa bàn HQ vẫn chịu giám sát, còn tổ chức/cá nhân là đối tượng áp dụng/chịu kiểm tra tuân thủ."
+  },
+  {
+    "id": "C4-02",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 2",
+    "promptType": "ĐÚNG · CHỌN NHIỀU ĐÁP ÁN",
+    "multi": true,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Niêm phong bằng giấy có đặc điểm: (Chọn nhiều đáp án)",
+    "options": [
+      "Bền chắc",
+      "Tiết kiệm chi phí",
+      "Không sử dụng được trong trường hợp hàng hoá chịu tác động lớn từ môi trường (mưa, nắng)",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explain": "Đáp án đúng là B và C. Niêm phong bằng giấy (tem giấy niêm phong dán lên thùng hàng, bao bì giấy/carton) có ưu điểm là giá rẻ, tiết kiệm chi phí, dễ dán, nhưng nhược điểm là KHÔNG bền chắc và dễ rách/bong khi gặp mưa, nắng hoặc tác động lớn từ môi trường."
+  },
+  {
+    "id": "C4-03",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 3",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Thời gian giám sát hải quan đối với hàng hóa nhập khẩu:",
+    "options": [
+      "Chịu sự giám sát hải quan từ khi tới địa bàn hoạt động của cơ quan hải quan đến khi được thông quan, giải phóng hàng hóa và đưa ra khỏi địa bàn hoạt động hải quan.",
+      "Chịu sự giám sát hải quan từ khi đến nước NK đến khi được thông quan, giải phóng hàng hóa và đưa ra khỏi địa bàn hoạt động hải quan.",
+      "Không có câu đúng"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A. Theo Điểm b Khoản 1 Điều 38 Luật Hải quan 2014: Hàng hóa nhập khẩu chịu sự giám sát hải quan từ khi tới địa bàn hoạt động hải quan đến khi được thông quan, giải phóng hàng hóa và đưa ra khỏi địa bàn hoạt động hải quan."
+  },
+  {
+    "id": "C4-04",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 4",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Các mức kiểm tra thực tế hàng hoá:",
+    "options": [
+      "Miễn kiểm tra thực tế hàng hoá",
+      "Kiểm tra xác suất hàng hoá",
+      "Kiểm tra toàn bộ",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (Tất cả đều đúng). Theo Điều 33 Luật Hải quan 2014 và Điều 29 Nghị định 08/2015/NĐ-CP, các mức độ kiểm tra thực tế hàng hóa bao gồm: miễn kiểm tra thực tế, kiểm tra xác suất (theo tỷ lệ % như 5%, 10%...) và kiểm tra toàn bộ lô hàng (100%)."
+  },
+  {
+    "id": "C4-05",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 5",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Căn cứ kiểm tra xuất xứ hàng hoá:",
+    "options": [
+      "Giấy chứng nhận xuất xứ",
+      "Hồ sơ hải quan",
+      "Thực tế hàng hoá",
+      "Những thông tin có liên quan đến hàng hoá",
+      "Các văn bản có liên quan.",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      5
+    ],
+    "explain": "Đáp án đúng là F (Tất cả đều đúng). Theo Điều 27 Luật Hải quan 2014, cơ quan hải quan kiểm tra xuất xứ hàng hóa căn cứ vào hồ sơ hải quan, chứng từ chứng nhận xuất xứ (C/O), thực tế hàng hóa, các thông tin và văn bản pháp lý có liên quan."
+  },
+  {
+    "id": "C4-06",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 6",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Các biện pháp kiểm tra thực tế hàng hoá không bao gồm:",
+    "options": [
+      "Kiểm tra thủ công",
+      "Kiểm tra bằng máy móc thiết bị",
+      "Kiểm tra thông qua kết quả của các tổ chức kiểm tra chuyên ngành (như cơ quan giám định)",
+      "Kiểm tra thông qua khai báo của người khai HQ"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D. Theo Khoản 2 Điều 29 Nghị định 08/2015/NĐ-CP, kiểm tra thực tế hàng hóa được thực hiện trực tiếp bởi công chức HQ (thủ công), bằng phương tiện kỹ thuật/máy móc thiết bị (máy soi, cân...) hoặc thông qua kết quả phân tích, giám định của tổ chức kiểm tra chuyên ngành. Chỉ dựa vào khai báo của người khai HQ thì KHÔNG phải là kiểm tra thực tế."
+  },
+  {
+    "id": "C4-07",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 7",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "…. là việc cơ quan hải quan kiểm tra tình hình thực tế của hàng hóa, đối chiếu sự phù hợp giữa thực tế hàng hóa với các nội dung trong tờ khai hải quan và các chứng từ khác trong bộ hồ sơ hải quan.",
+    "options": [
+      "Kiểm tra thực tế hàng hoá",
+      "Kiểm tra sau thông quan",
+      "Kiểm tra hồ sơ hải quan",
+      "Không có đáp án đúng"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A (Kiểm tra thực tế hàng hoá). Đây là định nghĩa chuẩn về kiểm tra thực tế hàng hóa (Điều 33 Luật Hải quan 2014): kiểm tra tình trạng thực tế của hàng hóa và đối chiếu sự phù hợp với tờ khai và các chứng từ trong bộ hồ sơ hải quan."
+  },
+  {
+    "id": "C4-08",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 8",
+    "promptType": "ĐÚNG · CHỌN NHIỀU ĐÁP ÁN",
+    "multi": true,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Giám sát hải quan có thể thực hiện bằng cách: (chọn nhiều đáp án)",
+    "options": [
+      "Sử dụng chì hải quan",
+      "Sử dụng phương tiện kỹ thuật như camera",
+      "Sử dụng kết quả của cơ quan kiểm tra chuyên ngành",
+      "Sử dụng con người trong một số trường hợp đặc biệt"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explain": "Đáp án đúng là A, B và D. Theo Điều 39 Luật Hải quan 2014, có 3 phương thức giám sát hải quan: (1) Niêm phong hải quan (chì hải quan, giấy niêm phong, seal điện tử), (2) Giám sát trực tiếp do công chức hải quan thực hiện (con người), và (3) Sử dụng phương tiện, thiết bị kỹ thuật (camera, định vị GPS...). Ý C thuộc kiểm tra hàng hóa, không phải giám sát HQ."
+  },
+  {
+    "id": "C4-09",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 9",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Chọn câu đúng:",
+    "options": [
+      "Kiểm tra hải quan nhằm đảm bảo nguyên trạng hàng hoá, PTVT trong địa bàn quản lý của cơ quan HQ",
+      "Giám sát hải quan nhằm đảm bảo nguyên trạng hàng hoá, PTVT trong địa bàn quản lý của cơ quan HQ",
+      "Kiểm tra sau thông quan nhằm đảm bảo nguyên trạng hàng hoá, PTVT trong địa bàn quản lý của cơ quan HQ",
+      "Không câu nào đúng"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng là B. Theo Khoản 8 Điều 4 Luật Hải quan 2014, chính 'Giám sát hải quan' là biện pháp nghiệp vụ nhằm bảo đảm sự nguyên trạng của hàng hóa, sự tuân thủ pháp luật trong bảo quản, lưu giữ, xếp dỡ, vận chuyển hàng hóa và phương tiện vận tải."
+  },
+  {
+    "id": "C4-10",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 10",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Nội dung kiểm tra thực tế hàng hoá trong quá trình làm thủ tục HQ không bao gồm: (*)",
+    "options": [
+      "Kiểm tra số lượng hàng hoá",
+      "Kiểm tra chất lượng hàng hoá",
+      "Kiểm tra hồ sơ hải quan",
+      "Kiểm tra xuất xứ hàng hoá",
+      "Kiểm tra trị giá tính thuế",
+      "Kiểm tra mã HS của hàng hoá"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (Kiểm tra hồ sơ hải quan). Trong kiểm tra hải quan có 2 bước riêng biệt: (1) Kiểm tra hồ sơ hải quan và (2) Kiểm tra thực tế hàng hóa (kiểm tra tên hàng, mã HS, số lượng, trọng lượng, chủng loại, chất lượng, xuất xứ, trị giá...). Vì vậy 'Kiểm tra hồ sơ hải quan' không nằm trong nội dung kiểm tra thực tế hàng hóa."
+  },
+  {
+    "id": "C4-11",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 11",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Biện pháp nghiệp vụ do CQHQ áp dụng để đảm bảo sự nguyên trạng của hàng hoá, sự tuân thủ pháp luật trong việc xếp dỡ, bảo quản, vận chuyển hàng hoá thuộc đối tượng quản lý của HQ là:",
+    "options": [
+      "Kiểm tra hải quan",
+      "Giám sát HQ",
+      "Kiểm tra sau thông quan",
+      "A và B"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng là B (Giám sát HQ). Nguyên văn định nghĩa tại Khoản 8 Điều 4 Luật Hải quan 2014."
+  },
+  {
+    "id": "C4-12",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 12",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Kiểm tra sau thông quan nhằm:",
+    "options": [
+      "Đánh giá tính chính xác, trung thực nội dung các chứng từ, hồ sơ mà người khai hải quan đã khai, nộp, xuất trình với cơ quan hải quan.",
+      "Đánh giá việc tuân thủ pháp luật hải quan và các quy định khác của pháp luật liên quan đến quản lý xuất khẩu, nhập khẩu của người khai hải quan.",
+      "A và B",
+      "A hoặc B"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (A và B). Theo Khoản 1 Điều 77 Luật Hải quan 2014, kiểm tra sau thông quan nhằm thẩm định tính chính xác, trung thực của hồ sơ/chứng từ đã khai VÀ đánh giá việc tuân thủ pháp luật hải quan cùng các quy định liên quan của người khai hải quan."
+  },
+  {
+    "id": "C4-13",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 13",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Kiểm tra HQ được thực hiện:",
+    "options": [
+      "Trong quá trình làm thủ tục HQ",
+      "Trong quá trình kiểm tra sau thông quan",
+      "Trong quá trình giám sát HQ",
+      "A và B"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (A và B). Hoạt động kiểm tra hải quan được tiến hành ở 2 giai đoạn chính: trong quá trình làm thủ tục hải quan (kiểm tra hồ sơ và kiểm tra thực tế hàng hóa) và sau khi hàng hóa đã được thông quan (kiểm tra sau thông quan trong thời hạn 5 năm)."
+  },
+  {
+    "id": "C4-14",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 14",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Nội dung kiểm tra hải quan bao gồm:",
+    "options": [
+      "Kiểm tra hồ sơ HQ",
+      "Kiểm tra các giấy tờ liên quan",
+      "Kiểm tra thực tế hàng hoá",
+      "Tất cả các nội dung trên"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (Tất cả các nội dung trên). Theo Khoản 9 Điều 4 Luật Hải quan 2014: Kiểm tra hải quan là việc cơ quan hải quan kiểm tra hồ sơ hải quan, các chứng từ, tài liệu liên quan và kiểm tra thực tế hàng hóa, phương tiện vận tải."
+  },
+  {
+    "id": "C4-15",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 15",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Giám sát HQ có thể thực hiện bằng các hình thức:",
+    "options": [
+      "Niêm phong hải quan",
+      "Sử dụng phương tiện, thiết bị kỹ thuật.",
+      "Giám sát trực tiếp do công chức hải quan thực hiện",
+      "Tất cả các hình thức trên"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (Tất cả các hình thức trên). Đây là đủ 3 phương thức giám sát hải quan được quy định tại Khoản 1 Điều 39 Luật Hải quan 2014."
+  },
+  {
+    "id": "C4-16",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 16",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Thời gian giám sát hải quan đối với hàng hóa xuất khẩu phải kiểm tra thực tế:",
+    "options": [
+      "Chịu sự giám sát hải quan từ khi bắt đầu kiểm tra thực tế đến khi ra khỏi địa bàn hoạt động của hải quan.",
+      "Chịu sự giám sát hải quan từ khi bắt đầu kiểm tra thực tế đến khi được thông quan",
+      "Chịu sự giám sát hải quan từ khi bắt đầu kiểm tra thực tế đến khi về đến kho của DN",
+      "Không có đáp án đúng"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A. Theo Điểm a Khoản 1 Điều 38 Luật Hải quan 2014: Hàng hóa XK miễn kiểm tra thực tế thì chịu giám sát từ khi thông quan đến khi ra khỏi địa bàn HQ; trường hợp phải kiểm tra thực tế thì chịu giám sát TỪ KHI BẮT ĐẦU KIỂM TRA THỰC TẾ đến khi ra khỏi địa bàn hoạt động hải quan."
+  },
+  {
+    "id": "C4-17",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 17",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Niêm phong là:",
+    "options": [
+      "Một biện pháp sử dụng để kiểm tra HQ",
+      "Một biện pháp sử dụng để kiểm tra, giám sát HQ",
+      "Một biện pháp sử dụng để kiểm tra sau khi hàng hoá đã hoàn thành thủ tục HQ",
+      "Một biện pháp được sử dụng để giám sát HQ",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (Một biện pháp được sử dụng để giám sát HQ). Theo Khoản 1 Điều 39 Luật Hải quan 2014, niêm phong hải quan là một trong ba phương thức của nghiệp vụ giám sát hải quan nhằm đảm bảo sự nguyên trạng của hàng hóa."
+  },
+  {
+    "id": "C4-18",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 18",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Việc kiểm tra hải quan phải được giới hạn ở mức độ cần thiết để:",
+    "options": [
+      "Đảm bảo sự tuân thủ pháp luật hải quan",
+      "Tạo điều kiện thuận lợi cho hoạt động xuất nhập khẩu.",
+      "Buộc người khai HQ phải tuân thủ pháp luật HQ",
+      "A và B"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (A và B). Theo nguyên tắc kiểm tra hải quan (Công ước Kyoto sửa đổi & Điều 16 Luật Hải quan 2014), kiểm tra hải quan phải dựa trên quản lý rủi ro và giới hạn ở mức độ cần thiết nhằm vừa bảo đảm tuân thủ pháp luật hải quan, vừa tạo thuận lợi thương mại cho hoạt động XNK."
+  },
+  {
+    "id": "C4-19",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 19",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Hàng hoá là hàng lẻ đóng gói trong thùng giấy, khi phải niêm phong HQ sẽ sử dụng loại nào sau đây?",
+    "options": [
+      "Niêm phong bằng chì HQ",
+      "Niêm phong điện tử",
+      "Niêm phong giấy",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (Niêm phong giấy). Đối với hàng lẻ đóng trong thùng giấy/carton không có tai khóa kim loại để bấm chì hoặc gắn seal điện tử container, cơ quan hải quan sử dụng giấy niêm phong (tem niêm phong giấy) dán lên vị trí mở nắp thùng hàng."
+  },
+  {
+    "id": "C4-20",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 20",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Đâu không phải là căn cứ để xác định khối lượng, trọng lượng hàng hoá XK, NK:",
+    "options": [
+      "Nội dung khai hải quan",
+      "Kết quả kiểm tra hồ sơ HQ",
+      "Kết quả giám định do người khai hải quan cung cấp (nếu có) để xác định khối lượng, trọng lượng hàng hóa xuất khẩu, nhập khẩu.",
+      "Kết quả kiểm tra thực tế hàng hoá"
+    ],
+    "answer": [
+      1
+    ],
+    "explain": "Đáp án đúng là B (Kết quả kiểm tra hồ sơ HQ). Theo nguyên văn Khoản 3 Điều 29 Thông tư 38/2015/TT-BTC: 'Cơ quan hải quan căn cứ nội dung khai hải quan, kết quả kiểm tra thực tế hàng hóa, kết quả giám định do người khai hải quan cung cấp (nếu có) để xác định khối lượng, trọng lượng hàng hóa xuất khẩu, nhập khẩu'."
+  },
+  {
+    "id": "C4-21",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 21",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "…. là hoạt động kiểm tra của cơ quan hải quan đối với hồ sơ hải quan, sổ kế toán, chứng từ kế toán và các chứng từ khác, tài liệu, dữ liệu có liên quan đến hàng hóa; kiểm tra thực tế hàng hóa trong trường hợp cần thiết và còn điều kiện sau khi hàng hóa đã được thông quan.",
+    "options": [
+      "Kiểm tra hải quan",
+      "Giám sát hải quan",
+      "Kiểm tra sau thông quan",
+      "Kiểm tra thực tế hàng hoá"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (Kiểm tra sau thông quan). Nguyên văn khái niệm tại Khoản 1 Điều 77 Luật Hải quan 2014."
+  },
+  {
+    "id": "C4-22",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 22",
+    "promptType": "ĐÚNG · CHỌN NHIỀU ĐÁP ÁN",
+    "multi": true,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Trường hợp nào sau đây phải giám sát HQ? (Chọn nhiều đáp án)",
+    "options": [
+      "Hàng quá cảnh",
+      "Hàng chuyển cửa khẩu",
+      "Hàng NK theo diện viện trợ nhân đạo",
+      "Hàng xuất khẩu đã làm thủ tục HQ nhưng chưa thực xuất"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explain": "Đáp án: Cả A, B, C, D đều chịu sự giám sát hải quan (trong đó A, B, D là 3 trường hợp giám sát đặc biệt/điển hình thường xuyên nhất). Theo Điều 38 & Điều 50 Luật Hải quan 2014: Hàng quá cảnh, hàng chuyển cửa khẩu và hàng XK đã làm TTHQ nhưng chưa thực xuất bắt buộc chịu giám sát HQ; riêng hàng NK diện viện trợ nhân đạo được ưu tiên thủ tục hải quan nhưng vẫn là hàng hóa nhập khẩu nên vẫn chịu giám sát HQ cho đến khi thông quan và đưa ra khỏi địa bàn HQ."
+  },
+  {
+    "id": "C4-23",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 23",
+    "promptType": "ĐÚNG · CHỌN NHIỀU ĐÁP ÁN",
+    "multi": true,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Trường hợp nào sau đây phải giám sát HQ? (Chọn nhiều đáp án)",
+    "options": [
+      "Hàng nhập khẩu đã làm xong thủ tục HQ nhưng chưa được thông quan",
+      "Phương tiện vận tải chuyển cảng",
+      "Hàng hoá đã làm thủ tục HQ được đưa vào kho ngoại quan",
+      "Hàng xuất khẩu đã làm thủ tục HQ nhưng chưa thực xuất"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explain": "Đáp án đúng là cả 4 phương án A, B, C, D. Theo Điều 38 và Điều 61 Luật Hải quan 2014: hàng NK chưa thông quan, PTVT chuyển cảng (chịu giám sát trong thời gian di chuyển giữa các cảng), hàng đưa vào kho ngoại quan và hàng XK đã làm TTHQ nhưng chưa thực xuất ra khỏi địa bàn HQ đều thuộc đối tượng bắt buộc giám sát hải quan."
+  },
+  {
+    "id": "C4-24",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 24",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Việc CQHQ phát hiện các hành vi buôn lậu hàng hoá qua các cửa khẩu đường hàng không chủ yếu thông qua nghiệp vụ:",
+    "options": [
+      "Kiểm tra HQ",
+      "Giám sát HQ",
+      "Kiểm tra sau TQ",
+      "Tất cả các nghiệp vụ trên"
+    ],
+    "answer": [
+      0
+    ],
+    "explain": "Đáp án đúng là A (Kiểm tra HQ). Tại cửa khẩu đường hàng không (sân bay quốc tế), cơ quan hải quan phát hiện hành vi buôn lậu, cất giấu hàng cấm trong hành lý/hàng hóa chủ yếu thông qua nghiệp vụ kiểm tra hải quan (soi chiếu máy X-quang, máy dò, kiểm tra thực tế hành lý và hàng hóa)."
+  },
+  {
+    "id": "C4-25",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 25",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Kiểm tra sau TQ được thực hiện trong vòng … kể từ ngày đăng ký tờ khai HQ:",
+    "options": [
+      "1 năm",
+      "2 năm",
+      "5 năm",
+      "10 năm"
+    ],
+    "answer": [
+      2
+    ],
+    "explain": "Đáp án đúng là C (5 năm). Theo Khoản 2 Điều 77 Luật Hải quan 2014: Thời hạn kiểm tra sau thông quan là 05 năm kể từ ngày đăng ký tờ khai hải quan."
+  },
+  {
+    "id": "C4-26",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 26",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Hình thức kiểm tra hải quan được quyết định bởi:",
+    "options": [
+      "Kết quả phân tích thông tin về lô hàng",
+      "Việc đánh giá kết quả chấp hành pháp luật hải quan của chủ hàng",
+      "Mức độ rủi ro về vi phạm pháp luật hải quan.",
+      "Quyết định của lãnh đạo CQHQ",
+      "A, B và C",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      4
+    ],
+    "explain": "Đáp án đúng là E (A, B và C). Theo Luật Hải quan 2014 & Nghị định 08/2015/NĐ-CP, hình thức/mức độ kiểm tra hải quan (phân luồng xanh/vàng/đỏ) được quyết định dựa trên áp dụng quản lý rủi ro: phân tích thông tin lô hàng, đánh giá tuân thủ pháp luật của chủ hàng và mức độ rủi ro — KHÔNG dựa vào ý chí chủ quan của lãnh đạo CQHQ (trừ trường hợp phát hiện dấu hiệu vi phạm cần chuyển luồng)."
+  },
+  {
+    "id": "C4-27",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 27",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Kiểm tra sau TQ có thể thực hiện tại:",
+    "options": [
+      "Trụ sở người khai HQ",
+      "Trụ sở của CQHQ",
+      "Tại cảng dỡ hàng",
+      "A và B"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (A và B). Theo Khoản 3 Điều 77 Luật Hải quan 2014, kiểm tra sau thông quan được thực hiện tại trụ sở cơ quan hải quan (Điều 79) hoặc tại trụ sở người khai hải quan (Điều 80)."
+  },
+  {
+    "id": "C4-28",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 28",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Các tiêu chí sử dụng để quyết định hình thức giám sát HQ:",
+    "options": [
+      "Chính sách quản lý hàng hoá XNK",
+      "Chính sách thuế",
+      "Lĩnh vực, loại hình, thời gian hoạt động, tuyến đường, địa bàn, phương tiện vận chuyển, lưu giữ đối với hàng hoá XK, NK, quá cảnh",
+      "Đặc điểm, tính chất, xuất xứ, tần suất, mức độ vi phạm liên quan đến hàng hoá XK, NK, quá cảnh",
+      "Tất cả đều đúng"
+    ],
+    "answer": [
+      4
+    ],
+    "explain": "Đáp án đúng là E (Tất cả đều đúng). Việc áp dụng phương thức/hình thức giám sát HQ (niêm phong, camera hay giám sát trực tiếp) dựa trên quản lý rủi ro tổng hợp từ chính sách quản lý XNK, chính sách thuế, loại hình/tuyến đường/địa bàn/phương tiện và đặc điểm/tính chất/tần suất vi phạm của hàng hóa."
+  },
+  {
+    "id": "C4-29",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 29",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": false,
+    "q": "Các loại hình niêm phong HQ không bao gồm:",
+    "options": [
+      "Niêm phong bằng giấy",
+      "Niêm phong bằng chì HQ",
+      "Niêm phong điện tử",
+      "Niêm phong bằng khoá"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (Niêm phong bằng khoá). Các loại niêm phong hải quan phổ biến gồm niêm phong bằng giấy (tem giấy), niêm phong bằng chì/dây cáp/seal nhựa-kim loại hải quan, và niêm phong điện tử (seal định vị GPS). 'Khoá' thông thường không phải là hình thức niêm phong hải quan."
+  },
+  {
+    "id": "C4-30",
+    "chapter": "ch4",
+    "chapterLabel": "Chương 4 · Kiểm tra & Giám sát HQ",
+    "num": "Câu 30",
+    "promptType": "ĐÚNG",
+    "multi": false,
+    "fromSlideAnim": false,
+    "keepOrder": true,
+    "q": "Đối tượng chịu sự kiểm tra, giám sát hải quan không bao gồm:",
+    "options": [
+      "Phương tiện vận tải chuyên chở hàng hoá từ cửa khẩu về kho của doanh nghiệp",
+      "Hàng hoá đã hoàn thành thủ tục HQ và ra khỏi địa bàn hoạt động của cơ quan HQ",
+      "Tổ chức cá nhân liên quan đến việc làm thủ tục hải quan.",
+      "A và B"
+    ],
+    "answer": [
+      3
+    ],
+    "explain": "Đáp án đúng là D (A và B). Phương tiện vận tải nội địa chở hàng đã thông quan từ cửa khẩu về kho doanh nghiệp (không phải PTVT xuất/nhập/quá cảnh hay chuyển cửa khẩu chịu giám sát) và hàng hóa đã hoàn thành thủ tục HQ đồng thời đã ra khỏi địa bàn hoạt động của cơ quan HQ đều KHÔNG còn thuộc đối tượng chịu sự kiểm tra, giám sát hải quan."
+  }
+];
+(() => {
+  const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
+  const STORE_KEY = "nvhq_quiz_progress_v1";
+  const $ = (id) => document.getElementById(id);
+
+  function loadStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      return {
+        theme: raw.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+        mastered: new Set(raw.mastered || []),
+        wrong: new Set(raw.wrong || []),
+        bookmarks: new Set(raw.bookmarks || []),
+      };
+    } catch {
+      return { theme: "light", mastered: new Set(), wrong: new Set(), bookmarks: new Set() };
+    }
+  }
+  const store = loadStore();
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        theme: store.theme,
+        mastered: [...store.mastered],
+        wrong: [...store.wrong],
+        bookmarks: [...store.bookmarks],
+      }));
+    } catch {}
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", store.theme);
+    $("btnTheme").textContent = store.theme === "dark" ? "☀️" : "🌙";
+  }
+  applyTheme();
+  $("btnTheme").onclick = () => {
+    store.theme = store.theme === "dark" ? "light" : "dark";
+    saveStore();
+    applyTheme();
+  };
+
+  function normVN(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function sameSet(a, b) {
+    if (a.length !== b.length) return false;
+    const sa = [...a].sort((x, y) => x - y);
+    const sb = [...b].sort((x, y) => x - y);
+    return sa.every((v, i) => v === sb[i]);
+  }
+
+  // App state
+  let currentScope = "all";
+  let quickScope = "all";
+  let session = null; // { mode: 'practice'|'exam', items: [...], idx: 0, timerId, remainSec }
+
+  function getScopeQuestions(scope) {
+    if (scope === "ch3") return QUESTIONS.filter((q) => q.chapter === "ch3");
+    if (scope === "bt") return QUESTIONS.filter((q) => q.chapter === "bt");
+    if (scope === "ch4") return QUESTIONS.filter((q) => q.chapter === "ch4");
+    if (scope === "wrong") return QUESTIONS.filter((q) => store.wrong.has(q.id));
+    if (scope === "bookmark") return QUESTIONS.filter((q) => store.bookmarks.has(q.id));
+    return QUESTIONS.slice();
+  }
+
+  function showView(name) {
+    ["viewHome", "viewQuiz", "viewResult", "viewQuick"].forEach((v) => $(v).classList.add("hidden"));
+    $(name).classList.remove("hidden");
+    const isHome = name === "viewHome";
+    $("btnBack").classList.toggle("hidden", isHome);
+    $("brandLogo").classList.toggle("hidden", !isHome);
+    const isQuiz = name === "viewQuiz";
+    $("quizBottom").classList.toggle("hidden", !isQuiz);
+    $("progressWrap").classList.toggle("hidden", !isQuiz);
+    const isExam = isQuiz && session && session.mode === "exam";
+    $("timerPill").classList.toggle("hidden", !isExam);
+    $("btnSubmitExam").classList.toggle("hidden", !isExam);
+  }
+
+  function renderHome() {
+    if (session && session.timerId) clearInterval(session.timerId);
+    session = null;
+    $("topTitle").textContent = "Ôn tập Nghiệp vụ Hải quan";
+    $("topSub").textContent = "Chương 3 & Chương 4 · " + QUESTIONS.length + " câu chuẩn";
+    $("stTotal").textContent = QUESTIONS.length;
+    $("stMastered").textContent = store.mastered.size;
+    $("stWrong").textContent = store.wrong.size;
+
+    const scopes = [
+      { id: "all", label: "Tất cả", count: QUESTIONS.length },
+      { id: "ch3", label: "Chương 3 · HQĐT", count: getScopeQuestions("ch3").length },
+      { id: "bt", label: "Bài tập Xuất xứ & TG", count: getScopeQuestions("bt").length },
+      { id: "ch4", label: "Chương 4 · KT & GS", count: getScopeQuestions("ch4").length },
+      { id: "wrong", label: "Câu cần ôn lại", count: store.wrong.size },
+      { id: "bookmark", label: "Đã đánh dấu ★", count: store.bookmarks.size },
+    ];
+    $("scopeChips").innerHTML = scopes.map((s) =>
+      `<button class="chip ${currentScope === s.id ? "active" : ""}" data-scope="${s.id}">${s.label} <span class="cnt">${s.count}</span></button>`
+    ).join("");
+    $("scopeChips").querySelectorAll(".chip").forEach((btn) => {
+      btn.onclick = () => {
+        currentScope = btn.dataset.scope;
+        renderHome();
+      };
+    });
+    showView("viewHome");
+  }
+
+  function prepareSessionItems(list, shuffleQ, shuffleOpt) {
+    const ordered = shuffleQ ? shuffle(list) : list.slice();
+    return ordered.map((q) => {
+      let optIdx = q.options.map((_, i) => i);
+      if (shuffleOpt && !q.keepOrder) optIdx = shuffle(optIdx);
+      const mappedOpts = optIdx.map((orig) => q.options[orig]);
+      const mappedAns = q.answer.map((orig) => optIdx.indexOf(orig)).sort((a, b) => a - b);
+      return {
+        q,
+        options: mappedOpts,
+        answer: mappedAns,
+        selected: [],
+        checked: false,
+        isCorrect: false,
+      };
+    });
+  }
+
+  function startSession(mode, overrideList) {
+    const base = overrideList || getScopeQuestions(currentScope);
+    if (!base.length) {
+      alert("Chưa có câu hỏi nào trong mục này! Hãy chọn phạm vi khác nhé.");
+      return;
+    }
+    const shuffleQ = mode === "exam" ? true : $("chkShuffleQ").checked;
+    const shuffleOpt = $("chkShuffleOpt").checked;
+    const items = prepareSessionItems(base, shuffleQ, shuffleOpt);
+    const totalMin = Math.max(5, Math.ceil(items.length * 0.6));
+    session = {
+      mode,
+      items,
+      idx: 0,
+      remainSec: totalMin * 60,
+      timerId: null,
+    };
+    $("topTitle").textContent = mode === "exam" ? "Thi thử tính giờ" : "Chế độ Ôn tập";
+    if (mode === "exam") {
+      updateTimerUI();
+      session.timerId = setInterval(() => {
+        session.remainSec--;
+        updateTimerUI();
+        if (session.remainSec <= 0) finishExam(true);
+      }, 1000);
+    }
+    showView("viewQuiz");
+    renderQuestion();
+  }
+
+  function updateTimerUI() {
+    if (!session) return;
+    const m = Math.floor(Math.max(0, session.remainSec) / 60);
+    const s = Math.max(0, session.remainSec) % 60;
+    $("timerPill").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderQuestion() {
+    const item = session.items[session.idx];
+    const q = item.q;
+    const total = session.items.length;
+    $("topSub").textContent = `Câu ${session.idx + 1} / ${total} · ${q.chapterLabel}`;
+    $("navCounter").textContent = `${session.idx + 1}/${total}`;
+    $("progressBar").style.width = `${((session.idx + 1) / total) * 100}%`;
+
+    $("qBadgeCh").textContent = q.chapterLabel;
+    $("qBadgeNum").textContent = q.num;
+    $("qBadgeSai").classList.toggle("hidden", q.promptType !== "SAI");
+    $("qBadgeMulti").classList.toggle("hidden", !q.multi);
+    $("qBadgeSlide").classList.toggle("hidden", !q.fromSlideAnim);
+
+    const isBm = store.bookmarks.has(q.id);
+    $("btnBookmark").textContent = isBm ? "★" : "☆";
+    $("btnBookmark").style.color = isBm ? "#eab308" : "";
+
+    $("qText").textContent = q.q;
+
+    const optsHtml = item.options.map((txt, i) => {
+      const sel = item.selected.includes(i);
+      const isAns = item.answer.includes(i);
+      let cls = "opt";
+      if (session.mode === "practice" && item.checked) {
+        if (isAns) cls += " correct";
+        else if (sel) cls += " wrong";
+      } else if (sel) {
+        cls += " selected";
+      }
+      return `<button class="${cls}" data-i="${i}">
+        <span class="opt-key">${LETTERS[i] || (i + 1)}</span>
+        <span class="opt-txt">${esc(txt)}</span>
+      </button>`;
+    }).join("");
+    $("qOpts").innerHTML = optsHtml;
+
+    $("qOpts").querySelectorAll(".opt").forEach((btn) => {
+      btn.onclick = () => onSelectOption(parseInt(btn.dataset.i, 10));
+    });
+
+    const showConfirm = session.mode === "practice" && q.multi && !item.checked;
+    $("multiConfirmWrap").classList.toggle("hidden", !showConfirm);
+    $("btnConfirmMulti").disabled = item.selected.length === 0;
+    $("btnConfirmMulti").style.opacity = item.selected.length ? "1" : ".5";
+
+    const expBox = $("qExplain");
+    if (session.mode === "practice" && item.checked) {
+      expBox.classList.remove("hidden", "ok", "bad");
+      expBox.classList.add(item.isCorrect ? "ok" : "bad");
+      const ansLetters = item.answer.map((i) => LETTERS[i]).join(", ");
+      expBox.innerHTML = `<div class="explain-head">${item.isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng — Đáp án đúng: " + ansLetters}</div>${esc(q.explain)}`;
+    } else {
+      expBox.classList.add("hidden");
+    }
+
+    $("btnPrev").disabled = session.idx === 0;
+    $("btnPrev").style.opacity = session.idx === 0 ? ".45" : "1";
+    const isLast = session.idx === total - 1;
+    $("btnNext").textContent = isLast ? (session.mode === "exam" ? "Nộp bài ✓" : "Xem tổng kết ✓") : "Câu tiếp →";
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function recordOutcome(qId, ok) {
+    if (ok) {
+      store.mastered.add(qId);
+      store.wrong.delete(qId);
+    } else {
+      store.wrong.add(qId);
+      store.mastered.delete(qId);
+    }
+    saveStore();
+  }
+
+  function onSelectOption(i) {
+    const item = session.items[session.idx];
+    if (session.mode === "practice" && item.checked) return;
+
+    if (item.q.multi) {
+      const pos = item.selected.indexOf(i);
+      if (pos >= 0) item.selected.splice(pos, 1);
+      else item.selected.push(i);
+      renderQuestion();
+      return;
+    }
+
+    item.selected = [i];
+    if (session.mode === "practice") {
+      item.checked = true;
+      item.isCorrect = sameSet(item.selected, item.answer);
+      recordOutcome(item.q.id, item.isCorrect);
+    }
+    renderQuestion();
+  }
+
+  $("btnConfirmMulti").onclick = () => {
+    const item = session.items[session.idx];
+    if (!item.selected.length) return;
+    item.checked = true;
+    item.isCorrect = sameSet(item.selected, item.answer);
+    recordOutcome(item.q.id, item.isCorrect);
+    renderQuestion();
+  };
+
+  $("btnBookmark").onclick = () => {
+    const id = session.items[session.idx].q.id;
+    if (store.bookmarks.has(id)) store.bookmarks.delete(id);
+    else store.bookmarks.add(id);
+    saveStore();
+    renderQuestion();
+  };
+
+  $("btnPrev").onclick = () => {
+    if (session && session.idx > 0) { session.idx--; renderQuestion(); }
+  };
+  $("btnNext").onclick = () => {
+    if (!session) return;
+    if (session.idx < session.items.length - 1) {
+      session.idx++;
+      renderQuestion();
+    } else {
+      finishExam(false);
+    }
+  };
+  $("btnSubmitExam").onclick = () => finishExam(false);
+
+  function finishExam(autoTime) {
+    if (!session) return;
+    if (session.mode === "exam" && !autoTime) {
+      const unanswered = session.items.filter((x) => x.selected.length === 0).length;
+      if (unanswered > 0 && !confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Vẫn nộp bài chứ?`)) return;
+    }
+    if (session.timerId) clearInterval(session.timerId);
+
+    let correctCount = 0;
+    const wrongQuestions = [];
+    session.items.forEach((item) => {
+      item.checked = true;
+      item.isCorrect = sameSet(item.selected, item.answer);
+      if (item.isCorrect) {
+        correctCount++;
+        if (item.selected.length) recordOutcome(item.q.id, true);
+      } else {
+        wrongQuestions.push(item.q);
+        recordOutcome(item.q.id, false);
+      }
+    });
+
+    const total = session.items.length;
+    const score10 = ((correctCount / total) * 10).toFixed(1);
+    $("resScore10").textContent = score10;
+    $("resTitle").textContent = correctCount === total ? "Xuất sắc! 10/10 tuyệt đối 🎉" : (correctCount / total >= 0.8 ? "Làm rất tốt! Chuẩn bị thi ngon rồi 🔥" : "Cần ôn thêm các câu sai nhé 💪");
+    $("resSub").textContent = `Đúng ${correctCount}/${total} câu (${Math.round((correctCount / total) * 100)}%) · Sai/bỏ trống ${total - correctCount} câu.`;
+    $("btnReviewWrong").classList.toggle("hidden", wrongQuestions.length === 0);
+    $("btnReviewWrong").onclick = () => startSession("practice", wrongQuestions);
+
+    $("resList").innerHTML = session.items.map((item, idx) => {
+      const userAns = item.selected.length ? item.selected.map((i) => `${LETTERS[i]}. ${item.options[i]}`).join(" | ") : "Chưa chọn";
+      const rightAns = item.answer.map((i) => `${LETTERS[i]}. ${item.options[i]}`).join(" | ");
+      return `<div class="card review-item" style="border-left:4px solid ${item.isCorrect ? "var(--ok)" : "var(--bad)"}">
+        <div class="q-meta">
+          <span class="badge ${item.isCorrect ? "badge-slide" : "badge-sai"}">${item.isCorrect ? "✅ Đúng" : "❌ Sai"}</span>
+          <span class="badge badge-ch">Câu ${idx + 1} · ${esc(item.q.chapterLabel)}</span>
+        </div>
+        <div style="font-weight:700;margin-bottom:6px">${esc(item.q.q)}</div>
+        <div style="font-size:13.5px;margin-bottom:4px"><b>Bạn chọn:</b> ${esc(userAns)}</div>
+        ${!item.isCorrect ? `<div class="review-ans">Đáp án đúng: ${esc(rightAns)}</div>` : ""}
+        <div class="review-exp">${esc(item.q.explain)}</div>
+      </div>`;
+    }).join("");
+
+    $("topTitle").textContent = "Kết quả bài làm";
+    $("topSub").textContent = `${correctCount}/${total} câu đúng · ${score10} điểm`;
+    showView("viewResult");
+  }
+
+  // Drawer
+  $("btnDrawer").onclick = () => {
+    if (!session) return;
+    $("drawerGrid").innerHTML = session.items.map((it, idx) => {
+      let cls = "q-dot";
+      if (idx === session.idx) cls += " cur";
+      if (session.mode === "practice" && it.checked) cls += it.isCorrect ? " ok" : " bad";
+      else if (it.selected.length) cls += " ans";
+      return `<button class="${cls}" data-idx="${idx}">${idx + 1}</button>`;
+    }).join("");
+    $("drawerGrid").querySelectorAll(".q-dot").forEach((b) => {
+      b.onclick = () => {
+        session.idx = parseInt(b.dataset.idx, 10);
+        $("drawerModal").classList.add("hidden");
+        renderQuestion();
+      };
+    });
+    $("drawerModal").classList.remove("hidden");
+  };
+  $("btnCloseDrawer").onclick = () => $("drawerModal").classList.add("hidden");
+  $("drawerModal").onclick = (e) => { if (e.target === $("drawerModal")) $("drawerModal").classList.add("hidden"); };
+
+  // Quick review mode
+  function renderQuickReview() {
+    const qNorm = normVN($("quickSearch").value.trim());
+    const list = getScopeQuestions(quickScope).filter((item) => {
+      if (!qNorm) return true;
+      const hay = normVN(item.q + " " + item.options.join(" ") + " " + item.explain + " " + item.num);
+      return hay.includes(qNorm);
+    });
+    const scopes = [
+      { id: "all", label: "Tất cả" },
+      { id: "ch3", label: "Chương 3" },
+      { id: "bt", label: "Bài tập" },
+      { id: "ch4", label: "Chương 4" },
+      { id: "wrong", label: "Câu hay sai" },
+    ];
+    $("quickChips").innerHTML = scopes.map((s) =>
+      `<button class="chip ${quickScope === s.id ? "active" : ""}" data-s="${s.id}">${s.label}</button>`
+    ).join("");
+    $("quickChips").querySelectorAll(".chip").forEach((b) => {
+      b.onclick = () => { quickScope = b.dataset.s; renderQuickReview(); };
+    });
+
+    $("topSub").textContent = `Hiển thị ${list.length} / ${QUESTIONS.length} câu`;
+    $("quickList").innerHTML = list.length ? list.map((item) => {
+      const ansText = item.answer.map((i) => `${LETTERS[i]}. ${item.options[i]}`).join("  |  ");
+      return `<div class="card review-item">
+        <div class="q-meta">
+          <span class="badge badge-ch">${esc(item.chapterLabel)} · ${esc(item.num)}</span>
+          ${item.promptType === "SAI" ? `<span class="badge badge-sai">⚠️ CHỌN CÂU SAI</span>` : ""}
+          ${item.multi ? `<span class="badge badge-multi">☑️ CHỌN NHIỀU</span>` : ""}
+        </div>
+        <div style="font-weight:700;font-size:15px">${esc(item.q)}</div>
+        <div style="margin-top:6px;font-size:13.5px;color:var(--muted)">
+          ${item.options.map((o, i) => `<div><b>${LETTERS[i]}.</b> ${esc(o)}</div>`).join("")}
+        </div>
+        <div class="review-ans">✓ Đáp án: ${esc(ansText)}</div>
+        <div class="review-exp">${esc(item.explain)}</div>
+      </div>`;
+    }).join("") : `<div class="card" style="text-align:center;color:var(--muted)">Không tìm thấy câu hỏi phù hợp.</div>`;
+  }
+
+  $("quickSearch").oninput = renderQuickReview;
+
+  // Touch swipe on mobile
+  let touchX = 0, touchY = 0;
+  $("viewQuiz").addEventListener("touchstart", (e) => {
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  $("viewQuiz").addEventListener("touchend", (e) => {
+    if (!session) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && session.idx < session.items.length - 1) { session.idx++; renderQuestion(); }
+      else if (dx > 0 && session.idx > 0) { session.idx--; renderQuestion(); }
+    }
+  }, { passive: true });
+
+  // Keyboard nav on desktop
+  document.addEventListener("keydown", (e) => {
+    if (!session || $("viewQuiz").classList.contains("hidden")) return;
+    if (e.key === "ArrowLeft" && session.idx > 0) { session.idx--; renderQuestion(); }
+    if (e.key === "ArrowRight" && session.idx < session.items.length - 1) { session.idx++; renderQuestion(); }
+  });
+
+  // Buttons wiring
+  $("btnStartPractice").onclick = () => startSession("practice");
+  $("btnStartExam").onclick = () => startSession("exam");
+  $("btnStartReview").onclick = () => {
+    quickScope = currentScope === "bookmark" ? "all" : currentScope;
+    $("topTitle").textContent = "Tra cứu ôn nhanh";
+    showView("viewQuick");
+    renderQuickReview();
+  };
+  $("btnBack").onclick = () => {
+    if (session && session.mode === "exam" && !confirm("Thoát giữa chừng sẽ hủy bài thi thử hiện tại. Bạn chắc chứ?")) return;
+    renderHome();
+  };
+  $("btnResultHome").onclick = renderHome;
+  $("btnResetProgress").onclick = () => {
+    if (!confirm("Xóa toàn bộ tiến độ câu đã làm đúng, câu sai và đánh dấu?")) return;
+    store.mastered.clear();
+    store.wrong.clear();
+    store.bookmarks.clear();
+    saveStore();
+    renderHome();
+  };
+
+  renderHome();
+})();
+
+  </script>
+</body>
+</html>
